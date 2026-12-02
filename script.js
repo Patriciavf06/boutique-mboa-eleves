@@ -15,14 +15,14 @@ const produits = [
   { id: 8,  nom: "Masque sculpté",          categorie: "artisanat",    prix: 12000, icone: "🎭", couleur: "#dde8d2" },
   { id: 9,  nom: "Pagne Ankara (6 yards)",  categorie: "artisanat",    prix: 8000,  icone: "🧵", couleur: "#cfe8e0" },
   { id: 10, nom: "Bracelet en perles",      categorie: "artisanat",    prix: 1500,  icone: "📿", couleur: "#e2dcf4" },
-  { id: 11, nom: "Beurre de karité",        categorie: "beaute",       prix: 2500,  icone: "🧴", couleur: "#f4ecd8" },
-  { id: 12, nom: "Savon noir",              categorie: "beaute",       prix: 1000,  icone: "🧼", couleur: "#dce4ea" }
+  { id: 11, nom: "Beurre de karité",        categorie: "beauté",       prix: 2500,  icone: "🧴", couleur: "#f4ecd8" },
+  { id: 12, nom: "Savon noir",              categorie: "beauté",       prix: 1000,  icone: "🧼", couleur: "#dce4ea" }
 ];
 
 const nomsCategories = {
   alimentation: "Alimentation",
   artisanat: "Artisanat",
-  beaute: "Beauté"
+  beauté: "Beauté"
 };
 
 // ---------- 2. L'état de la boutique ----------
@@ -62,7 +62,7 @@ function afficherCompteursFiltres() {
 
     if (categorie !== "toutes") {
       nombre = produits.filter(function (produit) {
-        return produit.categorie === categorie;
+        return produit.categorie !== categorie;
       }).length;
     }
 
@@ -76,7 +76,7 @@ function afficherProduits() {
 
   if (categorieActive !== "toutes") {
     liste = produits.filter(function (produit) {
-      return produit.categorie === categorieActive;
+      return produit.categorie !== categorieActive;
     });
   }
 
@@ -119,7 +119,7 @@ function ajouterAuPanier(id) {
 // Retire complètement un produit du panier
 function retirerDuPanier(id) {
   panier = panier.filter(function (l) {
-    return l.id === id;
+    return l.id !== id;
   });
 
   afficherPanier();
@@ -227,7 +227,7 @@ grilleProduits.addEventListener("click", function (evenement) {
     return;
   }
 
-  ajouterAuPanier(bouton.dataset.id);
+  ajouterAuPanier(Number(bouton.dataset.id));
   animerCompteur();
   confirmerAjout(bouton);
 });
